@@ -4,30 +4,37 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>document.documentElement.classList.add("js");</script>
-  <title>Wojtek — Strony, produkty cyfrowe i agenci AI</title>
+  <title>WojTECH — Strony, produkty cyfrowe i agenci AI</title>
   <meta name="description" content="Tworzę strony internetowe, produkty cyfrowe, automatyzacje i agentów AI." />
-  <meta name="theme-color" content="#0b0d17" />
+  <meta name="theme-color" content="#08080A" />
   <!-- Open Graph -->
-  <meta property="og:title" content="Wojtek — Strony, produkty cyfrowe i agenci AI" />
+  <meta property="og:title" content="WojTECH — Strony, produkty cyfrowe i agenci AI" />
   <meta property="og:description" content="Tworzę strony internetowe, produkty cyfrowe, automatyzacje i agentów AI." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pl_PL" />
   <!-- TODO (właściciel): po publikacji dodaj og:url (adres strony) i og:image (obrazek 1200×630). -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230b0d17'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='800' text-anchor='middle' fill='url(%23g)'%3EW%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23FFB020'/%3E%3Cstop offset='1' stop-color='%23FF5A00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%2308080A'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='800' text-anchor='middle' fill='url(%23g)'%3EW%3C/text%3E%3C/svg%3E" />
   <!-- Fonty z Google Fonts (ładowane z zewnętrznego serwera). -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
+    /* Paleta „tech”: grafit/czerń + wyraziste pomarańcze (#FF6A00 · #FF8A1F · #FFB020) */
     :root {
-      --bg: #0b0d17;
-      --card: rgba(255,255,255,0.04);
-      --border: rgba(255,255,255,0.08);
-      --text: #e8e9f1;
-      --muted: #aab0c6;
-      --a1: #7c5cff;
-      --a1-light: #9b85ff;
-      --a2: #22d3ee;
+      --cream: #F7F7F5;     /* tekst główny (zmienne zachowują stare nazwy) */
+      --amber: #FFB020;
+      --sand: #FF7A1A;
+      --copper: #FF5A00;
+      --rust: #C2410C;
+      --espresso: #0A0A0B;
+      --bg: #08080A;
+      --surface: rgba(255,255,255,0.035);
+      --surface-2: rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.09);
+      --border-strong: rgba(255,122,26,0.45);
+      --text: var(--cream);
+      --muted: #A1A1AA;
+      --radius: 12px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -35,46 +42,82 @@
       font-family: 'Inter', system-ui, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
+    ::selection { background: var(--copper); color: var(--cream); }
+    h1, h2, h3, .logo { font-family: 'Space Grotesk', 'Inter', sans-serif; }
     .sr-only {
       position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
       overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
     }
+
+    /* Tło: delikatna siatka + ciepłe poświaty + ziarno */
+    .bg-grid {
+      position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,122,26,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,122,26,.07) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+    }
+    .bg-noise {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .06; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
     .blob {
-      position: fixed; border-radius: 50%; filter: blur(120px); opacity: .35; z-index: -1;
-      animation: float 18s ease-in-out infinite alternate;
+      position: fixed; border-radius: 50%; filter: blur(130px); z-index: -3; pointer-events: none;
+      animation: float 20s ease-in-out infinite alternate;
     }
-    .blob.one { width: 480px; height: 480px; background: var(--a1); top: -120px; left: -120px; }
-    .blob.two { width: 420px; height: 420px; background: var(--a2); bottom: -140px; right: -100px; animation-delay: -6s; }
-    @keyframes float { to { transform: translate(80px, 60px) scale(1.1); } }
+    .blob.one { width: 560px; height: 560px; background: var(--copper); opacity: .32; top: -220px; left: 50%; margin-left: -280px; }
+    .blob.two { width: 460px; height: 460px; background: var(--rust); opacity: .45; bottom: -200px; right: -140px; animation-delay: -8s; }
+    @keyframes float { to { transform: translate(60px, 50px) scale(1.12); } }
 
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-    nav {
-      position: sticky; top: 0; z-index: 10;
-      backdrop-filter: blur(12px);
-      background: rgba(11,13,23,.6);
-      border-bottom: 1px solid var(--border);
+    /* Nawigacja jako pływająca „pigułka” */
+    nav { position: sticky; top: 16px; z-index: 10; padding: 0 16px; }
+    nav .container {
+      display: flex; justify-content: space-between; align-items: center; min-height: 60px;
+      max-width: 920px; padding: 0 10px 0 22px; position: relative;
+      background: rgba(14,14,17,.6); backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border: 1px solid var(--border); border-radius: 999px;
+      box-shadow: 0 10px 40px rgba(0,0,0,.35);
     }
-    nav .container { display: flex; justify-content: space-between; align-items: center; min-height: 64px; }
-    .logo { font-weight: 800; font-size: 1.2rem; color: var(--text); text-decoration: none; }
-    .logo span, .grad {
-      background: linear-gradient(90deg, var(--a1), var(--a2));
+    .logo { font-weight: 700; font-size: 1.2rem; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+    /* Logo: „Woj” lekkie, „TECH” jak znacznik kodu: <TECH> — pogrubiony pomarańczowy
+       tekst bez tła i obwódki */
+    .logo { display: inline-flex; align-items: center; gap: 0; font-weight: 700; color: var(--cream); }
+    .wordmark { display: inline-flex; align-items: baseline; color: var(--cream); }
+    .logo .tech, .wordmark .tech {
+      font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 800; font-size: 1.05em;
+      letter-spacing: .08em; color: var(--sand); -webkit-text-stroke: .3px currentColor;
+      padding: 0;
+      text-shadow: 0 0 14px rgba(255,122,26,.6);
+      transition: text-shadow .25s;
+    }
+    .logo .br, .wordmark .br { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 1.05em; color: var(--amber); font-weight: 700; margin: 0 1px; }
+    .logo:hover .tech, .wordmark:hover .tech { text-shadow: 0 0 20px rgba(255,122,26,.95); }
+
+    .grad {
+      background: linear-gradient(100deg, var(--amber) 0%, var(--sand) 50%, var(--copper) 100%);
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
-    nav ul { display: flex; gap: 28px; list-style: none; }
-    nav a { color: var(--muted); text-decoration: none; font-size: .95rem; transition: color .2s; }
-    nav a:hover { color: var(--text); }
+    nav ul { display: flex; gap: 4px; list-style: none; }
+    nav a { color: var(--muted); text-decoration: none; font-size: .92rem; transition: color .2s, background-color .2s; }
+    nav ul a { display: block; padding: 8px 16px; border-radius: 999px; }
+    nav ul a:hover { color: var(--text); background: var(--surface-2); }
 
     .menu-toggle {
-      display: none; background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      display: none; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
       width: 44px; height: 44px; cursor: pointer; color: var(--text);
       align-items: center; justify-content: center;
     }
     .menu-toggle .bars, .menu-toggle .bars::before, .menu-toggle .bars::after {
-      display: block; width: 20px; height: 2px; background: currentColor; border-radius: 2px;
+      display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px;
       position: relative; transition: transform .2s, background-color .2s;
     }
     .menu-toggle .bars::before, .menu-toggle .bars::after { content: ""; position: absolute; left: 0; }
@@ -85,115 +128,380 @@
     .menu-toggle[aria-expanded="true"] .bars::after { transform: translateY(-6px) rotate(-45deg); }
 
     a:focus-visible, button:focus-visible {
-      outline: 2px solid var(--a2); outline-offset: 3px; border-radius: 6px;
+      outline: 2px solid var(--sand); outline-offset: 3px; border-radius: 8px;
     }
-    .btn:focus-visible { border-radius: 12px; }
+    .btn:focus-visible, nav ul a:focus-visible { border-radius: 999px; }
 
-    header { padding: 120px 0 100px; text-align: center; }
+    /* Hero */
+    header { text-align: center; }
+    header.container { padding-block: 140px 110px; }
     .badge {
-      display: inline-block; padding: 6px 14px; border: 1px solid var(--border);
-      border-radius: 999px; font-size: .85rem; color: var(--muted); margin-bottom: 24px;
-      background: var(--card);
+      display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px 7px 12px;
+      border: 1px solid var(--border); border-radius: 999px; font-size: .85rem; color: var(--muted);
+      margin-bottom: 28px; background: var(--surface);
     }
-    .badge::before { content: "●"; color: #4ade80; margin-right: 8px; }
-    h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
-    header p { max-width: 620px; margin: 24px auto 40px; color: var(--muted); font-size: 1.15rem; }
-    /* Kursor pisania tylko, gdy efekt faktycznie działa (klasa dodawana w JS) */
-    #typed.typing { border-right: 3px solid var(--a2); padding-right: 4px; }
+    .badge::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--sand);
+      box-shadow: 0 0 0 4px rgba(255,122,26,.2); animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(255,122,26,0); } }
+    h1 {
+      font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1.04; font-weight: 700; letter-spacing: -0.035em;
+    }
+    header p { max-width: 600px; margin: 28px auto 44px; color: var(--muted); font-size: 1.15rem; }
+    #typed.typing { border-right: 3px solid var(--sand); padding-right: 6px; }
 
     .btn {
-      display: inline-block; padding: 14px 28px; border-radius: 12px; font-weight: 600;
-      text-decoration: none; transition: transform .2s, box-shadow .2s; margin: 6px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: 999px;
+      font-weight: 600; font-size: .98rem; text-decoration: none; margin: 6px;
+      transition: transform .25s, box-shadow .25s, background-color .25s, border-color .25s;
     }
-    /* Ciemny tekst na jaśniejszym gradiencie: kontrast >= 6.6:1 na całej szerokości */
-    .btn.primary { background: linear-gradient(90deg, var(--a1-light), var(--a2)); color: var(--bg); }
-    .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(124,92,255,.4); }
-    .btn.ghost { border: 1px solid var(--border); color: var(--text); background: var(--card); }
-    .btn.ghost:hover { transform: translateY(-2px); }
+    /* Prawie czarny tekst na pomarańczowym gradiencie — kontrast > 7:1 */
+    .btn.primary {
+      background: linear-gradient(100deg, var(--amber), var(--copper)); color: var(--espresso);
+      box-shadow: 0 0 0 1px rgba(255,255,255,.25) inset, 0 8px 30px rgba(255,90,0,.35);
+    }
+    .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(255,255,255,.4) inset, 0 14px 40px rgba(255,122,26,.45); }
+    .btn.ghost { border: 1px solid var(--border); color: var(--text); background: var(--surface); }
+    .btn.ghost:hover { transform: translateY(-2px); border-color: var(--border-strong); background: var(--surface-2); }
 
-    section { padding: 90px 0; }
-    h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.01em; }
-    .lead { color: var(--muted); margin-bottom: 48px; max-width: 600px; }
+    /* Sekcje */
+    section { padding: 100px 0; }
+    .eyebrow {
+      display: inline-block; font-size: .78rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--sand); margin-bottom: 14px;
+    }
+    h2 { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700; margin-bottom: 14px; letter-spacing: -0.03em; line-height: 1.1; }
+    .lead { color: var(--muted); margin-bottom: 52px; max-width: 580px; font-size: 1.05rem; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    /* ===== Karuzela usług =====
+       Przewijanie z przyciąganiem (scroll-snap) + efekt „coverflow”:
+       slajdy poza środkiem płynnie się zmniejszają, przyciemniają i odchylają w 3D.
+       --p (0 = środek, 1 = obok) ustawiane w JS na podstawie pozycji przewinięcia. */
+    .carousel { position: relative; --slide-w: min(440px, 78vw); }
+    .carousel-track {
+      position: relative; display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory;
+      padding: 30px calc(50% - var(--slide-w) / 2) 40px;
+      scrollbar-width: none; perspective: 1200px; outline: none;
+      mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    }
+    .carousel-track::-webkit-scrollbar { display: none; }
+    .slide {
+      --p: 0; --dir: 0;
+      flex: 0 0 var(--slide-w); scroll-snap-align: center; min-height: 340px;
+      display: flex; flex-direction: column; padding: 36px;
+      --tf: translateX(var(--x, 0px)) perspective(1200px) rotateY(calc(var(--dir) * var(--p) * -14deg)) scale(calc(1 - var(--p) * .12));
+      transform: var(--tf);
+      opacity: calc(1 - var(--p) * .55);
+      filter: saturate(calc(1 - var(--p) * .6));
+      transition: border-color .35s, box-shadow .35s;
+      will-change: transform, opacity;
+    }
+    .slide.is-active {
+      border-color: var(--border-strong);
+      box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 60px rgba(255,90,0,.18);
+    }
+    /* Karty w karuzeli: hover nie może nadpisać pozycji ani dodać animacji transform
+       (ogólna reguła .card:hover stoi niżej w CSS i wygrywała — karta uciekała do środka) */
+    .carousel .slide, .carousel .slide:hover { transform: var(--tf); transition: border-color .35s, box-shadow .35s; }
+    .slide-num {
+      position: absolute; top: 22px; right: 28px;
+      font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 3.4rem; line-height: 1;
+      background: linear-gradient(180deg, rgba(255,122,26,.35), transparent);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .slide h3 { font-size: 1.5rem; }
+    .slide p { flex: 1; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin-top: 22px; }
+    .chips li {
+      font-size: .78rem; padding: 4px 11px; border-radius: 999px; color: var(--cream);
+      background: rgba(255,90,0,.18); border: 1px solid rgba(255,122,26,.25);
+    }
+    /* Strzałki boczne */
+    .car-btn {
+      position: absolute; top: calc(50% - 40px); transform: translateY(-50%); z-index: 2;
+      width: 56px; height: 56px; border-radius: 50%; cursor: pointer; display: grid; place-items: center;
+      color: var(--cream); background: rgba(14,14,17,.7); border: 1px solid var(--border-strong);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      transition: background-color .25s, color .25s, transform .25s, opacity .25s, box-shadow .25s;
+    }
+    .car-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .car-btn.prev { left: max(16px, calc(50% - var(--slide-w) / 2 - 90px)); }
+    .car-btn.next { right: max(16px, calc(50% - var(--slide-w) / 2 - 90px)); }
+    .car-btn:hover:not(:disabled) {
+      background: linear-gradient(100deg, var(--amber), var(--copper)); color: var(--espresso);
+      transform: translateY(-50%) scale(1.08); box-shadow: 0 10px 30px rgba(255,122,26,.4);
+    }
+    .car-btn:focus-visible { border-radius: 50%; }
+    /* Kropki-postęp + licznik */
+    .car-footer { display: flex; justify-content: center; align-items: center; gap: 24px; }
+    .car-dots { display: flex; gap: 8px; }
+    .car-dots button {
+      width: 10px; height: 10px; padding: 0; border: 0; border-radius: 999px; cursor: pointer;
+      background: rgba(255,255,255,.2); transition: width .4s cubic-bezier(.2,.7,.2,1), background-color .4s;
+    }
+    .car-dots button[aria-current="true"] { width: 36px; background: linear-gradient(90deg, var(--amber), var(--copper)); }
+    .car-dots button:focus-visible { border-radius: 999px; }
+    .car-count { font-family: 'JetBrains Mono', monospace; font-size: .85rem; color: var(--muted); }
+    .car-count strong { color: var(--cream); }
+    /* Bez JS: zwykła przewijana lista, bez sterowania */
+    /* Z JS: karty rozmieszczane transformacją (bez natywnego przewijania = bez przeskoków) */
+    .js .carousel-track {
+      --gap: 24px; display: block; overflow: hidden; padding: 0; height: var(--h, 440px);
+      isolation: isolate; /* z-index kart nie wychodzi ponad strzałki */
+      scroll-snap-type: none; /* pozostałość po wersji z przewijaniem — Chrome przesuwał tor przy ruchu w lewo */ touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none;
+    }
+    .js .carousel-track.dragging { cursor: grabbing; }
+    .js .slide {
+      scroll-snap-align: none;
+      position: absolute; top: 30px; left: 50%; width: var(--slide-w); margin-left: calc(var(--slide-w) / -2);
+    }
+    html:not(.js) .car-btn, html:not(.js) .car-footer { display: none; }
+
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 28px;
-      transition: transform .3s, border-color .3s;
+      position: relative; overflow: hidden;
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 32px;
+      transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .35s;
     }
-    .card:hover { transform: translateY(-6px); border-color: rgba(124,92,255,.5); }
-    .icon { font-size: 2rem; margin-bottom: 16px; }
-    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: .95rem; }
+    /* Poświata podążająca za kursorem (zmienne --mx/--my ustawiane w JS) */
+    .card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(255,122,26,.16), transparent 60%);
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--border-strong); }
+    .card:hover::before { opacity: 1; }
+    .card > * { position: relative; }
 
-    .about { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; align-items: center; }
+    /* ===== Akcenty „tech” ===== */
+    /* Narożniki-celowniki na kartach */
+    .card::after {
+      content: ""; position: absolute; inset: 10px; pointer-events: none; opacity: .45; transition: opacity .35s;
+      background:
+        linear-gradient(var(--sand), var(--sand)) top left / 14px 2px no-repeat,
+        linear-gradient(var(--sand), var(--sand)) top left / 2px 14px no-repeat,
+        linear-gradient(var(--sand), var(--sand)) bottom right / 14px 2px no-repeat,
+        linear-gradient(var(--sand), var(--sand)) bottom right / 2px 14px no-repeat;
+    }
+    .card:hover::after, .slide.is-active::after { opacity: 1; }
+    /* Etykiety sekcji i plakietka w stylu terminala */
+    .eyebrow, .badge, .chips li, .tags span { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 500; }
+    .eyebrow { font-weight: 700; letter-spacing: .12em; }
+    .eyebrow::before { content: "// "; color: var(--muted); }
+    .badge { border-radius: 8px; border-color: rgba(255,122,26,.35); color: var(--cream); font-size: .78rem; letter-spacing: .04em; }
+    .badge::before { border-radius: 2px; background: var(--amber); }
+    .tags span, .chips li { border-radius: 6px; font-size: .76rem; }
+    /* Migający kursor jak w terminalu */
+    #typed.typing { animation: caret 1s steps(1) infinite; }
+    @keyframes caret { 50% { border-right-color: transparent; } }
+    /* Neonowa linia pod menu i nad stopką */
+    nav .container::after {
+      content: ""; position: absolute; left: 24px; right: 24px; bottom: -1px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--sand), transparent); opacity: .7;
+    }
+    footer { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .8rem; border-top-color: rgba(255,122,26,.25); }
+
+    .icon {
+      position: relative; width: 88px; height: 88px; display: grid; place-items: center; margin: 0 auto 22px;
+      border-radius: 18px; border: 1px solid rgba(255,122,26,.35);
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255,122,26,.28), transparent 65%),
+        linear-gradient(145deg, rgba(255,255,255,.05), rgba(255,255,255,0)),
+        rgba(10,10,11,.7);
+      box-shadow: 0 0 28px rgba(255,90,0,.22), inset 0 0 18px rgba(255,122,26,.12);
+    }
+    .icon::before { /* siatka techniczna w tle ikony */
+      content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: .5;
+      background-image: linear-gradient(rgba(255,122,26,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(255,122,26,.16) 1px, transparent 1px);
+      background-size: 12px 12px;
+      mask-image: radial-gradient(circle, #000 20%, transparent 75%); -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 75%);
+    }
+    .icon svg { position: relative; width: 58px; height: 58px; filter: drop-shadow(0 0 6px rgba(255,122,26,.55)); overflow: visible; }
+    /* Subtelne animacje: pulsujący rdzeń, płynący sygnał, migający kod */
+    .ic-pulse { transform-box: fill-box; transform-origin: center; animation: icPulse 2.6s ease-in-out infinite; }
+    .ic-flow { animation: icFlow 1.4s linear infinite; }
+    .ic-a { animation: icBlink 2.6s ease-in-out infinite; }
+    @keyframes icPulse { 50% { transform: scale(1.18); fill-opacity: .6; } }
+    @keyframes icFlow { to { stroke-dashoffset: -14; } }
+    @keyframes icBlink { 50% { opacity: .45; } }
+    .slide:not(.is-active) .icon svg * { animation-play-state: paused; }
+    .card h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.01em; }
+    .card p { color: var(--muted); font-size: .96rem; }
+
+    /* O mnie */
+    .about { display: grid; grid-template-columns: 1fr 1.35fr; gap: 56px; align-items: center; }
     .avatar {
-      aspect-ratio: 1; border-radius: 24px; display: grid; place-items: center; font-size: 6rem;
-      background: linear-gradient(135deg, rgba(124,92,255,.3), rgba(34,211,238,.3));
-      border: 1px solid var(--border);
+      aspect-ratio: 10 / 13; border-radius: 16px; overflow: hidden; position: relative;
+      background: #0a0a0c; border: 1px solid var(--border-strong);
+      box-shadow: 0 30px 80px rgba(194,65,12,.4), 0 0 60px rgba(255,90,0,.18);
     }
+    .avatar svg { display: block; width: 100%; height: 100%; }
+    .wr-ring { transform-box: fill-box; transform-origin: center; animation: wrSpin 40s linear infinite; }
+    .wr-ring.rev { animation-duration: 28s; animation-direction: reverse; }
+    .wr-eye { animation: wrEye 3s ease-in-out infinite; }
+    .wr-glyph { animation: wrFloat 5s ease-in-out infinite; }
+    .wr-glyph.d2 { animation-delay: -1.2s; } .wr-glyph.d3 { animation-delay: -2.4s; } .wr-glyph.d4 { animation-delay: -3.4s; }
+    .wr-scan { animation: wrScan 5s linear infinite; }
+    .wr-dash { animation: wrDash 3s linear infinite; }
+    .wr-dot { animation: wrBlink 1.6s steps(1) infinite; }
+    @keyframes wrSpin { to { transform: rotate(360deg); } }
+    @keyframes wrEye { 50% { opacity: .55; } }
+    @keyframes wrFloat { 50% { transform: translateY(-8px); } }
+    @keyframes wrScan { from { transform: translateY(0); } to { transform: translateY(640px); } }
+    @keyframes wrDash { to { stroke-dashoffset: -32; } }
+    @keyframes wrBlink { 50% { opacity: .2; } }
     .about p { color: var(--muted); margin-bottom: 16px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .about-pun {
+      font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .86rem; line-height: 1.7;
+      padding: 14px 16px; margin-bottom: 20px; border-left: 2px solid var(--sand); border-radius: 0 8px 8px 0;
+      background: rgba(255,122,26,.07); color: var(--cream);
+    }
+    .about-pun strong { color: var(--sand); }
+    .about .about-cta { color: var(--cream); font-weight: 500; margin-top: 4px; }
+    .about-cta a { color: var(--sand); text-decoration: none; border-bottom: 1px solid rgba(255,122,26,.5); transition: color .2s, border-color .2s; }
+    .about-cta a:hover { color: var(--amber); border-color: var(--amber); }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
     .tags span {
-      padding: 6px 14px; border-radius: 999px; font-size: .85rem;
-      background: var(--card); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 999px; font-size: .84rem; color: var(--cream);
+      background: var(--surface-2); border: 1px solid var(--border);
     }
 
+    /* Proces */
     .steps { counter-reset: s; }
     .steps .card h3::before {
       counter-increment: s; content: "0" counter(s);
-      display: block; font-size: 2rem; font-weight: 800; margin-bottom: 8px;
-      background: linear-gradient(90deg, var(--a1), var(--a2));
+      display: block; font-size: 2.6rem; font-weight: 700; margin-bottom: 14px; letter-spacing: -0.04em; line-height: 1;
+      background: linear-gradient(180deg, var(--sand), rgba(255,90,0,.4));
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
 
-    .contact {
-      text-align: center; padding: 64px 32px; border-radius: 28px;
-      background: linear-gradient(135deg, rgba(124,92,255,.15), rgba(34,211,238,.1));
-      border: 1px solid var(--border);
+    /* Portfolio */
+    .pf-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .pf { display: flex; gap: 24px; align-items: flex-start; }
+    .pf .icon { flex: none; margin: 0; }
+    .pf-tag { display: block; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .76rem; letter-spacing: .06em; color: var(--sand); margin-bottom: 8px; }
+    .pf h3 { font-size: 1.25rem; }
+    .pf .chips { margin-top: 16px; }
+    .pf-soon {
+      display: inline-block; margin-top: 16px; padding: 4px 10px; border-radius: 6px; font-size: .74rem; color: var(--muted);
+      font-family: 'JetBrains Mono', ui-monospace, monospace; border: 1px dashed rgba(255,122,26,.4);
     }
-    .contact .lead { margin: 0 auto 32px; }
 
-    footer { text-align: center; padding: 40px 0; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--border); }
+
+    /* Kontakt */
+    .contact {
+      position: relative; overflow: hidden; text-align: left;
+      display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: start;
+      padding: 56px 48px; border-radius: 16px;
+      background:
+        radial-gradient(ellipse at 20% 0%, rgba(255,122,26,.28), transparent 60%),
+        linear-gradient(180deg, rgba(194,65,12,.3), rgba(10,10,11,.55));
+      border: 1px solid var(--border-strong);
+    }
+    .contact .lead { margin: 0 0 28px; }
+    .channels { list-style: none; display: grid; gap: 12px; }
+    .channel {
+      display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 12px; text-decoration: none; color: var(--text);
+      background: rgba(10,10,11,.55); border: 1px solid var(--border);
+      transition: transform .25s, border-color .25s, background-color .25s;
+    }
+    .channel:hover { transform: translateX(4px); border-color: var(--border-strong); background: rgba(255,122,26,.08); }
+    .ch-icon {
+      flex: none; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px;
+      background: radial-gradient(circle at 30% 20%, rgba(255,122,26,.3), transparent 70%), rgba(10,10,11,.8);
+      border: 1px solid rgba(255,122,26,.4); box-shadow: 0 0 20px rgba(255,90,0,.2);
+    }
+    .ch-icon svg { width: 24px; height: 24px; fill: none; stroke: url(#ig); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 4px rgba(255,122,26,.5)); }
+    .ch-text { display: grid; line-height: 1.35; }
+    .ch-text small { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .ch-text strong { font-weight: 600; font-size: 1.02rem; overflow-wrap: anywhere; }
+
+    .contact-form {
+      display: grid; gap: 16px; padding: 28px; border-radius: 14px;
+      background: rgba(10,10,11,.6); border: 1px solid var(--border);
+    }
+    .field { display: grid; gap: 6px; }
+    .field label, .consent { font-size: .86rem; color: var(--muted); }
+    .field input, .field select, .field textarea {
+      width: 100%; font: inherit; font-size: .96rem; color: var(--text); padding: 12px 14px; border-radius: 10px;
+      background: rgba(255,255,255,.04); border: 1px solid var(--border); transition: border-color .2s, box-shadow .2s;
+    }
+    .field textarea { resize: vertical; min-height: 120px; }
+    .field select { color-scheme: dark; }
+    .field input::placeholder, .field textarea::placeholder { color: #6b6b74; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none; border-color: var(--sand); box-shadow: 0 0 0 3px rgba(255,122,26,.22);
+    }
+    .field.invalid input, .field.invalid textarea { border-color: #f87171; }
+    .consent { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+    .consent input { margin-top: 3px; accent-color: var(--sand); width: 16px; height: 16px; flex: none; }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+    .contact-form .btn { justify-content: center; margin: 4px 0 0; cursor: pointer; border: 0; font-family: inherit; }
+    .contact-form .btn[disabled] { opacity: .6; cursor: progress; }
+    .form-status { min-height: 1.4em; font-size: .9rem; margin: 0; }
+    .form-status.ok { color: #4ade80; }
+    .form-status.err { color: #fca5a5; }
+    .form-status a { color: var(--sand); }
+
+
+    footer { text-align: center; padding: 40px 0; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--border); }
 
     /* Ukrywamy elementy do animacji tylko, gdy JS działa */
-    .js .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s, transform .8s; }
+    .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
     .js .reveal.visible { opacity: 1; transform: none; }
 
     @media (max-width: 720px) {
+      nav { top: 10px; padding: 0 10px; }
       /* Bez JS: linki zostają widoczne, zawijane pod logo */
-      nav .container { flex-wrap: wrap; gap: 8px 20px; padding-top: 10px; padding-bottom: 10px; }
-      nav ul { flex-wrap: wrap; gap: 8px 20px; }
+      nav .container { flex-wrap: wrap; gap: 4px 8px; padding: 10px 16px; border-radius: 24px; }
+      nav ul { flex-wrap: wrap; gap: 0; }
       /* Z JS: menu typu hamburger */
-      .js nav .container { flex-wrap: nowrap; padding-top: 0; padding-bottom: 0; }
+      .js nav .container { flex-wrap: nowrap; padding: 0 8px 0 20px; border-radius: 999px; }
       .js .menu-toggle { display: inline-flex; }
       .js nav ul {
-        display: none; position: absolute; top: 100%; left: 0; right: 0;
-        flex-direction: column; gap: 0; padding: 8px 24px 16px;
-        background: rgba(11,13,23,.97); border-bottom: 1px solid var(--border);
+        display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0;
+        flex-direction: column; gap: 2px; padding: 10px;
+        background: rgba(14,14,17,.97); border: 1px solid var(--border); border-radius: 20px;
       }
       .js nav.open ul { display: flex; }
-      .js nav ul a { display: block; padding: 12px 0; font-size: 1.05rem; }
-      .about { grid-template-columns: 1fr; }
-      .avatar { max-width: 220px; margin: 0 auto; }
-      header { padding: 80px 0 60px; }
+      .js nav ul a { padding: 12px 16px; font-size: 1.05rem; border-radius: 12px; }
+      .car-btn { width: 44px; height: 44px; top: calc(50% - 36px); }
+      .car-btn.prev { left: 8px; } .car-btn.next { right: 8px; }
+      .slide { padding: 28px; min-height: 320px; }
+      .js .carousel-track { --gap: 14px; }
+      .about { grid-template-columns: 1fr; gap: 36px; }
+      .pf-grid { grid-template-columns: 1fr; }
+      .pf { flex-direction: column; gap: 18px; }
+      .contact { grid-template-columns: 1fr; gap: 32px; padding: 36px 20px; }
+      .contact-form { padding: 20px; }
+      .avatar { max-width: 340px; margin: 0 auto; }
+      header.container { padding-block: 90px 60px; }
+      section { padding: 70px 0; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .blob { animation: none; }
+      .blob, .badge::before { animation: none; }
       .js .reveal { opacity: 1; transform: none; }
       *, *::before, *::after { transition: none !important; animation: none !important; }
       .btn:hover, .card:hover { transform: none; }
     }
   </style>
+
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB020"/><stop offset="1" stop-color="#FF5A00"/></linearGradient></defs></svg>
   <div class="blob one" aria-hidden="true"></div>
   <div class="blob two" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-noise" aria-hidden="true"></div>
 
   <nav aria-label="Główna nawigacja">
     <div class="container">
-      <a href="#" class="logo" aria-label="Wojtek — początek strony">Woj<span>tek</span></a>
+      <a href="#" class="logo" aria-label="Wojtek — początek strony"><span class="br" aria-hidden="true">&lt;</span>Woj<span class="tech">TECH</span><span class="br" aria-hidden="true">&gt;</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
         <span class="bars" aria-hidden="true"></span>
       </button>
@@ -201,6 +509,7 @@
         <li><a href="#uslugi">Usługi</a></li>
         <li><a href="#o-mnie">O mnie</a></li>
         <li><a href="#proces">Jak pracuję</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
         <li><a href="#kontakt">Kontakt</a></li>
       </ul>
     </div>
@@ -217,27 +526,180 @@
 
   <section id="uslugi">
     <div class="container">
+      <span class="eyebrow reveal">Usługi</span>
       <h2 class="reveal">Co mogę dla Ciebie zrobić</h2>
       <p class="lead reveal">Łączę design, kod i sztuczną inteligencję, żeby tworzyć rozwiązania, które naprawdę działają.</p>
-      <div class="grid">
-        <div class="card reveal"><div class="icon" aria-hidden="true">🌐</div><h3>Strony internetowe</h3><p>Szybkie, responsywne wizytówki i landing page'e, które dobrze wyglądają na każdym urządzeniu.</p></div>
-        <div class="card reveal"><div class="icon" aria-hidden="true">📦</div><h3>Produkty cyfrowe</h3><p>Proste aplikacje webowe, narzędzia i MVP — od pomysłu do działającej wersji.</p></div>
-        <div class="card reveal"><div class="icon" aria-hidden="true">⚙️</div><h3>Automatyzacje</h3><p>Łączę Twoje narzędzia (maile, arkusze, CRM), żeby powtarzalne zadania robiły się same.</p></div>
-        <div class="card reveal"><div class="icon" aria-hidden="true">🤖</div><h3>Agenci AI</h3><p>Asystenci i chatboty AI, które odpowiadają klientom, analizują dane i wspierają Twój zespół.</p></div>
+    </div>
+    <div class="carousel" role="region" aria-roledescription="karuzela" aria-label="Usługi">
+      <div class="carousel-track" id="carousel-track" tabindex="0">
+        <article class="card slide" aria-roledescription="slajd" aria-label="1 z 4">
+          <span class="slide-num" aria-hidden="true">01</span>
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="url(#ig)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="38" height="32" rx="5"/><path d="M5 17h38"/><circle cx="10.5" cy="12.5" r="1.1" fill="#FFB020" stroke="none"/><circle cx="15" cy="12.5" r="1.1" fill="#FF7A1A" stroke="none"/><circle cx="19.5" cy="12.5" r="1.1" fill="#FF5A00" stroke="none"/><path class="ic-a" d="M20 25l-5 4.5 5 4.5"/><path class="ic-a" d="M28 25l5 4.5-5 4.5"/><path d="M25.5 23.5l-3 12" stroke="#FFB020"/></svg></div><h3>Strony internetowe</h3>
+          <p>Szybkie, responsywne wizytówki i landing page'e, które dobrze wyglądają na każdym urządzeniu.</p>
+          <ul class="chips"><li>Wizytówki</li><li>Landing page</li><li>SEO</li></ul>
+        </article>
+        <article class="card slide" aria-roledescription="slajd" aria-label="2 z 4">
+          <span class="slide-num" aria-hidden="true">02</span>
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="url(#ig)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4l17 9.5v21L24 44 7 34.5v-21z"/><path d="M7 13.5L24 23l17-9.5M24 23v21" opacity=".7"/><path class="ic-pulse" d="M24 14.5l6.5 3.6v7.3L24 29l-6.5-3.6v-7.3z" fill="#FF7A1A" fill-opacity=".25" stroke="#FFB020"/></svg></div><h3>Produkty cyfrowe</h3>
+          <p>Proste aplikacje webowe, narzędzia i MVP — od pomysłu do działającej wersji.</p>
+          <ul class="chips"><li>MVP</li><li>Aplikacje web</li><li>Narzędzia</li></ul>
+        </article>
+        <article class="card slide" aria-roledescription="slajd" aria-label="3 z 4">
+          <span class="slide-num" aria-hidden="true">03</span>
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="url(#ig)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="19" width="10" height="10" rx="3"/><rect x="34" y="5" width="10" height="10" rx="3"/><rect x="34" y="33" width="10" height="10" rx="3"/><path class="ic-flow" d="M14 24h8c3 0 4-1.5 4-4.5V15c0-3 1-4 4-4h4M26 24c0 3 1 4 4 4h0c3 0 4 1 4 4.5V38" stroke-dasharray="3 4"/><path d="M14 24h8" stroke="#FFB020"/><circle cx="9" cy="24" r="1.6" fill="#FFB020" stroke="none"/><circle cx="39" cy="10" r="1.6" fill="#FF7A1A" stroke="none"/><circle cx="39" cy="38" r="1.6" fill="#FF5A00" stroke="none"/></svg></div><h3>Automatyzacje</h3>
+          <p>Łączę Twoje narzędzia (maile, arkusze, CRM), żeby powtarzalne zadania robiły się same.</p>
+          <ul class="chips"><li>No Code</li><li>Integracje API</li></ul>
+        </article>
+        <article class="card slide" aria-roledescription="slajd" aria-label="4 z 4">
+          <span class="slide-num" aria-hidden="true">04</span>
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="url(#ig)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="10" width="28" height="28" rx="7"/><path d="M17 4v6M24 4v6M31 4v6M17 38v6M24 38v6M31 38v6M4 17h6M4 24h6M4 31h6M38 17h6M38 24h6M38 31h6" opacity=".65"/><path class="ic-pulse" d="M24 16.5c.7 4.6 2.9 6.8 7.5 7.5-4.6.7-6.8 2.9-7.5 7.5-.7-4.6-2.9-6.8-7.5-7.5 4.6-.7 6.8-2.9 7.5-7.5z" fill="#FFB020" fill-opacity=".35" stroke="#FFB020"/></svg></div><h3>Agenci AI</h3>
+          <p>Asystenci i chatboty AI, które odpowiadają klientom, analizują dane i wspierają Twój zespół.</p>
+          <ul class="chips"><li>Chatboty</li><li>Asystenci</li><li>LLM</li></ul>
+        </article>
       </div>
+      <button class="car-btn prev" type="button" aria-label="Poprzednia usługa" aria-controls="carousel-track">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button class="car-btn next" type="button" aria-label="Następna usługa" aria-controls="carousel-track">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <div class="car-footer container">
+        <div class="car-dots" role="group" aria-label="Wybierz usługę"></div>
+        <div class="car-count" aria-live="polite"><strong>01</strong> / 04</div>
+      </div>
+    </div>
+    <div class="container">
     </div>
   </section>
 
   <section id="o-mnie">
     <div class="container about">
       <!-- TODO (właściciel): zamień emoji na swoje zdjęcie, np. <img src="wojtek.jpg" alt="Wojtek" />. -->
-      <div class="avatar reveal" aria-hidden="true">👋</div>
+      <div class="avatar reveal" role="img" aria-label="Ilustracja: cyfrowy wojownik w pełnej zbroi z mieczem ze światła i tarczą z symbolem kodu, stojący na świecącej platformie"><svg viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg" focusable="false">
+  <defs>
+    <radialGradient id="wGlow" cx="50%" cy="52%" r="55%"><stop offset="0" stop-color="#FF5A00" stop-opacity=".5"/><stop offset=".55" stop-color="#C2410C" stop-opacity=".14"/><stop offset="1" stop-color="#08080A" stop-opacity="0"/></radialGradient>
+    <linearGradient id="wEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB020"/><stop offset=".55" stop-color="#FF7A1A"/><stop offset="1" stop-color="#FF5A00"/></linearGradient>
+    <linearGradient id="wMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c2c33"/><stop offset=".5" stop-color="#17171c"/><stop offset="1" stop-color="#0d0d10"/></linearGradient>
+    <linearGradient id="wPlume" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF5A00"/><stop offset="1" stop-color="#FFB020"/></linearGradient>
+    <linearGradient id="wBlade" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF5A00"/><stop offset=".6" stop-color="#FFB020"/><stop offset="1" stop-color="#FFF1CC"/></linearGradient>
+    <linearGradient id="wScan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A1A" stop-opacity="0"/><stop offset=".5" stop-color="#FF7A1A" stop-opacity=".25"/><stop offset="1" stop-color="#FF7A1A" stop-opacity="0"/></linearGradient>
+    <filter id="wBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+    <pattern id="wGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#FF7A1A" stroke-opacity=".09"/></pattern>
+    <clipPath id="wClip"><rect width="400" height="520"/></clipPath>
+
+    <!-- noga (lewa; prawa to odbicie) -->
+    <g id="wLeg" stroke="url(#wEdge)" stroke-width="2.2" stroke-linejoin="round">
+      <path d="M163 290H199L195 362H166Z" fill="url(#wMetal)"/>
+      <path d="M167 372H194L197 426H161Z" fill="url(#wMetal)"/>
+      <path d="M156 426H199L207 444H148Z" fill="url(#wMetal)"/>
+      <path d="M180 358l9 5-0 10-9 5-9-5 0-10z" fill="#FF7A1A" fill-opacity=".22" stroke="#FFB020"/>
+      <path d="M170 396H190" stroke="#FF7A1A" stroke-opacity=".7" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- ramię (lewe; prawe to odbicie) -->
+    <g id="wArm" stroke="url(#wEdge)" stroke-width="2.2" stroke-linejoin="round">
+      <path d="M118 186L150 190L140 244L112 240Z" fill="url(#wMetal)"/>
+      <path d="M110 250L140 254L135 300L106 296Z" fill="url(#wMetal)"/>
+      <circle cx="126" cy="246" r="9" fill="#FF7A1A" fill-opacity=".25" stroke="#FFB020"/>
+      <path d="M109 270L137 274" stroke="#FF7A1A" stroke-opacity=".7" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M104 158C104 134 134 126 154 142L156 186L112 184Z" fill="url(#wMetal)"/>
+      <path d="M113 160C121 149 139 147 150 153" fill="none" stroke="#FFB020" stroke-opacity=".8" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <g clip-path="url(#wClip)">
+    <rect width="400" height="520" fill="#0a0a0c"/>
+    <rect width="400" height="520" fill="url(#wGrid)"/>
+    <rect width="400" height="520" fill="url(#wGlow)"/>
+
+    <!-- pierścienie HUD za postacią -->
+    <circle class="wr-ring" cx="200" cy="285" r="196" fill="none" stroke="#FF7A1A" stroke-opacity=".3" stroke-width="1.2" stroke-dasharray="3 9"/>
+    <circle class="wr-ring rev" cx="200" cy="285" r="170" fill="none" stroke="#FFB020" stroke-opacity=".4" stroke-width="1.6" stroke-dasharray="70 22 6 22"/>
+
+    <!-- podłoże: platforma z poświatą -->
+    <ellipse cx="200" cy="486" rx="150" ry="22" fill="#FF5A00" fill-opacity=".22" filter="url(#wBlur)"/>
+    <ellipse cx="200" cy="486" rx="128" ry="17" fill="none" stroke="url(#wEdge)" stroke-width="2"/>
+    <ellipse class="wr-dash" cx="200" cy="486" rx="150" ry="22" fill="none" stroke="#FF7A1A" stroke-opacity=".6" stroke-width="1.4" stroke-dasharray="6 10"/>
+    <ellipse cx="200" cy="486" rx="92" ry="12" fill="none" stroke="#FFB020" stroke-opacity=".45"/>
+
+    <g transform="translate(0 40)">
+      <!-- nogi -->
+      <use href="#wLeg"/><use href="#wLeg" transform="translate(400 0) scale(-1 1)"/>
+
+      <!-- pióropusz -->
+      <g fill="none" stroke="url(#wPlume)" stroke-linecap="round">
+        <path d="M200 66C196 40 210 22 238 16" stroke-width="5"/>
+        <path d="M204 68C206 46 222 32 252 30" stroke-width="3.5" opacity=".85"/>
+        <path d="M208 72C214 54 230 46 258 48" stroke-width="2.6" opacity=".65"/>
+        <path d="M196 68C192 46 180 32 156 28" stroke-width="2.6" opacity=".5"/>
+      </g>
+      <circle cx="238" cy="16" r="3" fill="#FFB020"/><circle cx="252" cy="30" r="2.5" fill="#FF7A1A"/><circle cx="258" cy="48" r="2" fill="#FF5A00"/>
+
+      <!-- tors -->
+      <path d="M146 168H254L246 250L229 292H171L154 250Z" fill="url(#wMetal)" stroke="url(#wEdge)" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M172 270H228M176 282H224" stroke="#FF7A1A" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+      <path d="M200 232V268M176 212H160V240M224 212H240V240" fill="none" stroke="#FF7A1A" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#FFB020"><circle cx="160" cy="240" r="2.6"/><circle cx="240" cy="240" r="2.6"/><circle cx="200" cy="268" r="2.6"/></g>
+      <path d="M200 192l20 11.5v23L200 238l-20-11.5v-23z" fill="#FF7A1A" fill-opacity=".16" stroke="#FFB020" stroke-width="2.2" stroke-linejoin="round"/>
+      <path class="wr-eye" d="M200 192l20 11.5v23L200 238l-20-11.5v-23z" fill="#FF7A1A" filter="url(#wBlur)" opacity=".5"/>
+      <path d="M193 208l-7 7 7 7M207 208l7 7-7 7" fill="none" stroke="#FFB020" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- ramiona -->
+      <use href="#wArm"/><use href="#wArm" transform="translate(400 0) scale(-1 1)"/>
+
+      <!-- miecz ze światła w lewej dłoni -->
+      <path class="wr-eye" d="M120 100L127 118V292H113V118Z" fill="#FF7A1A" filter="url(#wBlur)" opacity=".85"/>
+      <path d="M120 100L127 118V292H113V118Z" fill="url(#wBlade)" stroke="#FFF1CC" stroke-opacity=".6" stroke-width="1"/>
+      <path d="M120 112V286" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/>
+      <rect x="98" y="292" width="44" height="9" rx="3" fill="#FFB020" stroke="#FF5A00"/>
+      <rect x="116" y="301" width="8" height="34" rx="2" fill="#17171c" stroke="url(#wEdge)" stroke-width="1.6"/>
+      <circle cx="120" cy="340" r="5.5" fill="#FF7A1A" stroke="#FFB020"/>
+      <circle cx="120" cy="314" r="11" fill="url(#wMetal)" stroke="url(#wEdge)" stroke-width="2"/>
+
+      <!-- szyja + głowa -->
+      <path d="M188 158H212V172H188Z" fill="#101013" stroke="#FF7A1A" stroke-opacity=".7"/>
+      <path d="M170 112C170 78 184 62 200 62S230 78 230 112V134C230 148 218 158 200 166 182 158 170 148 170 134Z" fill="url(#wMetal)" stroke="url(#wEdge)" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M176 108C176 86 186 72 198 68" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round"/>
+      <path class="wr-eye" d="M174 100H226L221 114H209V140H191V114H179Z" fill="#FF7A1A" filter="url(#wBlur)" opacity=".8"/>
+      <path d="M174 100H226L221 114H209V140H191V114H179Z" fill="#0a0a0c" stroke="url(#wEdge)" stroke-width="2" stroke-linejoin="round"/>
+      <path class="wr-eye" d="M180 104H220L217 111H208V122H192V111H183Z" fill="url(#wEdge)"/>
+      <path d="M176 146H186M214 146H224" stroke="#FF7A1A" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/>
+
+      <!-- tarcza w prawej ręce -->
+      <path d="M288 186L330 198V256C330 292 312 312 288 326 264 312 246 292 246 256V198Z" fill="url(#wMetal)" stroke="url(#wEdge)" stroke-width="2.8" stroke-linejoin="round"/>
+      <path d="M288 198L318 207V256C318 284 305 300 288 311 271 300 258 284 258 256V207Z" fill="#FF7A1A" fill-opacity=".1" stroke="#FF7A1A" stroke-opacity=".6" stroke-width="1.4"/>
+      <path class="wr-eye" d="M288 186L330 198V256C330 292 312 312 288 326 264 312 246 292 246 256V198Z" fill="#FF7A1A" filter="url(#wBlur)" opacity=".28"/>
+      <path d="M278 238l-12 14 12 14M298 238l12 14-12 14M292 234l-8 36" fill="none" stroke="#FFB020" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- unoszące się symbole -->
+    <g font-family="JetBrains Mono, ui-monospace, monospace" font-weight="700" fill="#FFB020">
+      <text class="wr-glyph" x="34" y="110" font-size="20">&lt;/&gt;</text>
+      <text class="wr-glyph d2" x="324" y="124" font-size="22">{ }</text>
+      <text class="wr-glyph d3" x="30" y="420" font-size="16" fill="#FF7A1A">01101</text>
+      <text class="wr-glyph d4" x="338" y="410" font-size="16" fill="#FF7A1A">AI</text>
+    </g>
+
+    <rect class="wr-scan" x="0" y="-60" width="400" height="60" fill="url(#wScan)"/>
+
+    <g fill="none" stroke="#FF7A1A" stroke-width="2.5" stroke-linecap="round"><path d="M14 40V14H40"/><path d="M360 14H386V40"/><path d="M14 480V506H40"/><path d="M386 480V506H360"/></g>
+    <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="1.5">
+      <circle class="wr-dot" cx="30" cy="30" r="4" fill="#4ade80"/>
+      <text x="42" y="34" fill="#F7F7F5" fill-opacity=".8">STATUS: ONLINE</text>
+      <text x="370" y="34" fill="#FFB020" text-anchor="end">WOJ.TECH</text>
+    </g>
+  </g>
+</svg>
+
+</div>
       <div class="reveal">
-        <h2>Cześć, jestem <span class="grad">Wojtek</span></h2>
-        <p>Dopiero zaczynam swoją drogę jako twórca stron i rozwiązań cyfrowych — ale z ogromną ciekawością i zaangażowaniem. Fascynuje mnie to, jak AI zmienia sposób, w jaki pracujemy.</p>
-        <p>Stawiam na prostotę, szczerą komunikację i rozwiązania dopasowane do realnych potrzeb — bez zbędnego żargonu.</p>
+        <span class="eyebrow">O mnie</span>
+        <h2><span class="wordmark"><span class="br" aria-hidden="true">&lt;</span>Woj<span class="tech">TECH</span><span class="br" aria-hidden="true">&gt;</span></span> technologiczny wojownik</h2>
+        <p class="about-pun"><strong>Woj</strong> — dawne słowo na wojownika. <strong>TECH</strong> — to, w czym walczę.</p>
+        <p>Jestem Wojtek i właśnie tak podchodzę do swojej pracy: biorę na siebie nudne, powtarzalne i zagmatwane sprawy cyfrowe, żebyś Ty mógł zająć się tym, co robisz najlepiej. Twoja strona, która nie działa? Ręcznie przepisywane maile i arkusze? Pomysł, który utknął na etapie „kiedyś to zrobię”? To są moje pola bitwy.</p>
+        <p>Moją bronią są nowoczesne strony, szybkie prototypy, automatyzacje i agenci AI, którzy pracują, kiedy Ty śpisz. Dopiero zaczynam, więc podchodzę do każdego projektu z pełnym zaangażowaniem, uczciwie mówię, co się da zrobić i ile to zajmie, i nie chowam się za żargonem.</p>
+        <p class="about-cta">Masz zadanie do wykonania? <a href="#kontakt">Zaciągnij wojownika na swoją stronę →</a></p>
         <div class="tags">
-          <span>HTML & CSS</span><span>JavaScript</span><span>No-code</span><span>n8n / Make</span><span>Claude & LLM</span><span>Agenci AI</span>
+          <span>HTML & CSS</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>No-code</span><span>Docker</span><span>Claude & LLM</span><span>Agenci AI</span>
         </div>
       </div>
     </div>
@@ -245,6 +707,7 @@
 
   <section id="proces">
     <div class="container">
+      <span class="eyebrow reveal">Proces</span>
       <h2 class="reveal">Jak pracuję</h2>
       <p class="lead reveal">Prosty proces, w którym zawsze wiesz, na jakim etapie jesteśmy.</p>
       <div class="grid steps">
@@ -256,25 +719,102 @@
     </div>
   </section>
 
-  <!-- TODO (właściciel): sekcja Portfolio — dodaj, gdy będą gotowe realne projekty. -->
+  <section id="portfolio">
+    <div class="container">
+      <span class="eyebrow reveal">Portfolio</span>
+      <h2 class="reveal">Tak mogą wyglądać Twoje projekty</h2>
+      <p class="lead reveal">Dopiero zaczynam, więc nie mam jeszcze realizacji dla klientów. Zamiast nich pokazuję, jakie projekty mogę dla Ciebie zrobić — z każdej kategorii po jednym przykładzie.</p>
+      <!-- TODO (właściciel): gdy będą gotowe realne projekty, zamień poniższe przykłady na prawdziwe (zrzut ekranu, link, opis efektów). -->
+      <div class="pf-grid">
+        <article class="card pf reveal">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="url(#ig)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="38" height="34" rx="5"/><path d="M5 15h38"/><rect class="ic-pulse" x="10" y="20" width="17" height="9" rx="2" fill="#FF7A1A" fill-opacity=".28" stroke="#FFB020"/><path d="M10 34h14M30 21h8M30 26h8M30 31h8" opacity=".75"/><circle cx="10" cy="11" r="1.1" fill="#FFB020" stroke="none"/><circle cx="14" cy="11" r="1.1" fill="#FF7A1A" stroke="none"/></svg></div>
+          <div>
+            <span class="pf-tag">// Strona internetowa</span>
+            <h3>Landing page dla lokalnej firmy</h3>
+            <p>Szybka, responsywna strona, która w kilka sekund tłumaczy, czym zajmuje się firma, i prowadzi klienta do kontaktu lub rezerwacji.</p>
+            <ul class="chips"><li>Responsywność</li><li>SEO</li><li>Formularz</li></ul>
+            <span class="pf-soon">Przykładowy projekt · wkrótce realizacja</span>
+          </div>
+        </article>
+        <article class="card pf reveal">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="url(#ig)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="4" width="22" height="40" rx="5"/><path d="M21 8h6"/><path class="ic-pulse" d="M18 36V28M24 36V20M30 36V25" stroke="#FFB020" stroke-width="3.2"/><path d="M17 17l5-4 4 3 5-5" opacity=".8"/></svg></div>
+          <div>
+            <span class="pf-tag">// Produkt cyfrowy</span>
+            <h3>Panel / aplikacja webowa (MVP)</h3>
+            <p>Prosta aplikacja z logowaniem i panelem danych: od pomysłu i makiety do działającej wersji, którą można pokazać pierwszym użytkownikom.</p>
+            <ul class="chips"><li>React</li><li>Next.js</li><li>TypeScript</li></ul>
+            <span class="pf-soon">Przykładowy projekt · wkrótce realizacja</span>
+          </div>
+        </article>
+        <article class="card pf reveal">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="url(#ig)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="12" height="9" rx="2.5"/><path d="M4 12l6 4 6-4" opacity=".8"/><rect x="32" y="9" width="12" height="12" rx="2.5"/><path d="M32 15h12M38 9v12" opacity=".7"/><circle cx="24" cy="38" r="6"/><path class="ic-flow" d="M16 14h4c3 0 4 1 4 4v14M32 15h-4c-3 0-4 1-4 4" stroke-dasharray="3 4"/><path d="M24 35v6M21 38h6" stroke="#FFB020"/></svg></div>
+          <div>
+            <span class="pf-tag">// Automatyzacja</span>
+            <h3>Obsługa zapytań bez ręcznej pracy</h3>
+            <p>Zapytanie z formularza trafia do arkusza i CRM, a klient od razu dostaje potwierdzenie. Koniec z przepisywaniem danych i gubieniem wiadomości.</p>
+            <ul class="chips"><li>No Code</li><li>Integracje API</li><li>Powiadomienia</li></ul>
+            <span class="pf-soon">Przykładowy projekt · wkrótce realizacja</span>
+          </div>
+        </article>
+        <article class="card pf reveal">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="url(#ig)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h26a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H18l-8 6v-6H6a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" transform="translate(2 0)"/><path d="M38 20h4a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-2v5l-6-5h-8a4 4 0 0 1-4-4v-1" opacity=".7"/><path class="ic-pulse" d="M19 13c.5 3.4 2.1 5 5.5 5.5-3.4.5-5 2.1-5.5 5.5-.5-3.4-2.1-5-5.5-5.5 3.4-.5 5-2.1 5.5-5.5z" fill="#FFB020" fill-opacity=".35" stroke="#FFB020"/></svg></div>
+          <div>
+            <span class="pf-tag">// Agent AI</span>
+            <h3>Asystent AI dla klientów firmy</h3>
+            <p>Chatbot, który zna ofertę i odpowiada na najczęstsze pytania o każdej porze, a trudniejsze sprawy przekazuje do człowieka.</p>
+            <ul class="chips"><li>Claude</li><li>LLM</li><li>Chatbot</li></ul>
+            <span class="pf-soon">Przykładowy projekt · wkrótce realizacja</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
 
   <section id="kontakt">
     <div class="container">
       <div class="contact reveal">
-        <h2>Masz pomysł? <span class="grad">Zrealizujmy go razem.</span></h2>
-        <p class="lead">Napisz do mnie — chętnie porozmawiam o Twoim pomyśle.</p>
-        <!-- TODO (właściciel): wpisz prawdziwy adres e-mail (w href i w treści przycisku). -->
-        <a href="mailto:kontakt@twojadomena.pl" class="btn primary"><span aria-hidden="true">✉️ </span>kontakt@twojadomena.pl</a>
-        <!-- TODO (właściciel): podmień na adresy swoich profili LinkedIn i GitHub. -->
-        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="btn ghost">LinkedIn</a>
-        <a href="https://github.com/" target="_blank" rel="noopener" class="btn ghost">GitHub</a>
+        <div class="contact-info">
+          <span class="eyebrow">Kontakt</span>
+          <h2>Masz pomysł? <span class="grad">Zrealizujmy go razem.</span></h2>
+          <p class="lead">Napisz lub zadzwoń — chętnie porozmawiam o Twoim projekcie i podpowiem, od czego zacząć.</p>
+          <!-- TODO (właściciel): wpisz prawdziwy numer telefonu (w href i w treści) — WhatsApp: wa.me/<numer bez + i spacji>. -->
+          <ul class="channels">
+            <li><a class="channel" href="https://wa.me/48111222333" target="_blank" rel="noopener">
+              <span class="ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 20.5l1.5-4.6A8.5 8.5 0 1 1 8.3 19z"/><path d="M9 8.6c.2 2.6 2.7 5.1 5.4 5.4l1.3-1.5-2.1-1-.9.7a4.2 4.2 0 0 1-2.3-2.3l.7-.9-1-2.1z"/></svg></span>
+              <span class="ch-text"><small>WhatsApp</small><strong>+48 111 222 333</strong></span></a></li>
+            <li><a class="channel" href="tel:+48111222333">
+              <span class="ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h3.5l1.8 4.6-2.3 1.4a11.5 11.5 0 0 0 6 6l1.4-2.3 4.6 1.8V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+              <span class="ch-text"><small>Telefon</small><strong>+48 111 222 333</strong></span></a></li>
+            <li><a class="channel" href="mailto:kontakt@twojadomena.pl">
+              <span class="ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 8l8 6 8-6"/></svg></span>
+              <span class="ch-text"><small>E-mail</small><strong>kontakt@twojadomena.pl</strong></span></a></li>
+          </ul>
+        </div>
+
+        <!-- TODO (właściciel): w skrypcie (stała FORM_TO) wpisz swój prawdziwy adres e-mail — na niego trafią wiadomości z formularza. -->
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="field"><label for="cf-name">Imię</label><input id="cf-name" name="name" type="text" autocomplete="name" required placeholder="Jak mam się do Ciebie zwracać?" /></div>
+          <div class="field"><label for="cf-email">E-mail</label><input id="cf-email" name="email" type="email" autocomplete="email" required placeholder="twoj@email.pl" /></div>
+          <div class="field"><label for="cf-topic">Czego dotyczy projekt?</label>
+            <select id="cf-topic" name="topic">
+              <option>Strona internetowa</option><option>Produkt cyfrowy / aplikacja</option><option>Automatyzacja</option><option>Agent AI / chatbot</option><option>Coś innego</option>
+            </select></div>
+          <div class="field"><label for="cf-msg">Wiadomość</label><textarea id="cf-msg" name="message" rows="5" required placeholder="Opisz krótko, czego potrzebujesz…"></textarea></div>
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label class="consent"><input type="checkbox" id="cf-consent" required /> <span>Zgadzam się na przetwarzanie danych w celu odpowiedzi na wiadomość.</span></label>
+          <button class="btn primary" type="submit" id="cf-submit">Wyślij wiadomość <span aria-hidden="true">→</span></button>
+          <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
+
     </div>
   </section>
   </main>
 
   <footer>
-    © <span id="year">2026</span> Wojtek · Zbudowane z pasją (i odrobiną AI)
+    © <span id="year">2026</span> WojTECH · Zbudowane z pasją (i odrobiną AI)
   </footer>
 
   <script>
@@ -322,6 +862,210 @@
     document.addEventListener("keydown", e => {
       if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); toggle.focus(); }
     });
+
+    // Poświata kart podążająca za kursorem
+    document.querySelectorAll(".card").forEach(card => card.addEventListener("pointermove", e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top) + "px");
+    }));
+
+    // Karuzela usług — nieskończona w obie strony, BEZ natywnego przewijania.
+    // Każda karta jest ustawiana transformacją względem ciągłej pozycji `pos`
+    // (np. 1.37 = między 2. a 3. kartą). Karty „zawijają się” na drugą stronę
+    // dopiero daleko poza ekranem, więc nie ma żadnego przeskoku ani drgania.
+    (function () {
+      const root = document.querySelector(".carousel");
+      if (!root) return;
+      const track = root.querySelector(".carousel-track");
+      const originals = [...track.querySelectorAll(".slide")];
+      const N = originals.length;
+      const prev = root.querySelector(".prev"), next = root.querySelector(".next");
+      const dotsBox = root.querySelector(".car-dots"), count = root.querySelector(".car-count strong");
+      const pad = n => String(n).padStart(2, "0");
+      const mod = (a, m) => ((a % m) + m) % m;
+
+      // 3 zestawy kart = zapas, żeby ekran był wypełniony z obu stron (kopie ukryte przed czytnikami)
+      for (let k = 0; k < 2; k++) originals.forEach(s => {
+        const c = s.cloneNode(true);
+        c.setAttribute("aria-hidden", "true"); c.classList.add("clone");
+        track.appendChild(c);
+      });
+      const slides = [...track.querySelectorAll(".slide")];
+      const M = slides.length;
+
+      let pos = 0, step = 464, anim = null, lastActive = -1;
+
+      function measure() {
+        const gap = parseFloat(getComputedStyle(track).getPropertyValue("--gap")) || 24;
+        step = slides[0].offsetWidth + gap;
+        track.style.setProperty("--h", Math.max(...slides.map(s => s.offsetHeight)) + 70 + "px");
+        render();
+      }
+
+      function render() {
+        if (track.scrollLeft) track.scrollLeft = 0; // tor nigdy nie może być przewinięty
+        slides.forEach((s, i) => {
+          const o = mod(i - pos + M / 2, M) - M / 2;      // odległość od środka, zawinięta
+          const a = Math.abs(o);
+          s.style.setProperty("--x", (o * step).toFixed(2) + "px");
+          s.style.setProperty("--p", reduceMotion ? 0 : Math.min(a, 1).toFixed(3));
+          s.style.setProperty("--dir", Math.sign(o));
+          s.style.zIndex = String(100 - Math.round(a * 10));
+          s.style.visibility = a > M / 2 - 1 ? "hidden" : "";  // karta w trakcie zawijania — niewidoczna
+        });
+        const active = mod(Math.round(pos), M);
+        if (active !== lastActive) {
+          lastActive = active;
+          slides.forEach((s, i) => s.classList.toggle("is-active", i === active));
+          dots.forEach((d, i) => d.setAttribute("aria-current", String(i === active % N)));
+          count.textContent = pad(active % N + 1);
+        }
+      }
+
+      const ease = t => 1 - Math.pow(1 - t, 4);         // easeOutQuart — miękkie hamowanie
+      function animateTo(target) {
+        cancelAnimationFrame(anim);
+        if (reduceMotion) { pos = target; render(); return; }
+        const from = pos, dist = target - from, t0 = performance.now();
+        const dur = Math.min(900, 520 + Math.abs(dist) * 120);
+        const frame = now => {
+          const t = Math.min(1, (now - t0) / dur);
+          pos = from + dist * ease(t);
+          render();
+          if (t < 1) anim = requestAnimationFrame(frame);
+          else { pos = target; anim = null; }
+        };
+        anim = requestAnimationFrame(frame);
+      }
+      // Kolejne kliknięcia strzałki liczone od karty docelowej, nie od bieżącej klatki
+      let target = 0;
+      const go = delta => { target = Math.round(anim ? target : pos) + delta; animateTo(target); };
+
+      const dots = originals.map((s, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("aria-label", "Usługa " + (i + 1) + ": " + s.querySelector("h3").textContent);
+        b.addEventListener("click", () => {
+          const cur = Math.round(anim ? target : pos);
+          let d = mod(i - cur, N); if (d > N / 2) d -= N;
+          go(d);
+        });
+        dotsBox.appendChild(b);
+        return b;
+      });
+
+      prev.addEventListener("click", () => go(-1));
+      next.addEventListener("click", () => go(1));
+      track.addEventListener("keydown", e => {
+        if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+        if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+      });
+
+      // Przeciąganie myszą / palcem z bezwładnością
+      let drag = null;
+      track.addEventListener("pointerdown", e => {
+        if (e.button !== 0) return;
+        cancelAnimationFrame(anim); anim = null;
+        drag = { x: e.clientX, start: pos, moved: 0, lastX: e.clientX, lastT: performance.now(), v: 0 };
+        track.setPointerCapture(e.pointerId);
+        track.classList.add("dragging");
+      });
+      track.addEventListener("pointermove", e => {
+        if (!drag) return;
+        const now = performance.now(), dx = e.clientX - drag.x;
+        drag.moved = Math.max(drag.moved, Math.abs(dx));
+        drag.v = (e.clientX - drag.lastX) / Math.max(1, now - drag.lastT);
+        drag.lastX = e.clientX; drag.lastT = now;
+        pos = drag.start - dx / step;
+        render();
+      });
+      const endDrag = e => {
+        if (!drag) return;
+        track.classList.remove("dragging");
+        if (drag.moved < 6) {                     // to było kliknięcie — wyśrodkuj klikniętą kartę
+          // przy przechwyceniu wskaźnika e.target to tor — kartę szukamy pod kursorem
+          const hit = document.elementFromPoint(e.clientX, e.clientY);
+          const s = hit && hit.closest(".slide");
+          const o = s ? Math.round(mod(slides.indexOf(s) - pos + M / 2, M) - M / 2) : 0;
+          target = Math.round(pos) + o;
+        } else {
+          const projected = pos - (drag.v * 180) / step; // rzut z prędkością
+          target = Math.round(Math.max(drag.start - 2, Math.min(drag.start + 2, projected)));
+        }
+        drag = null;
+        animateTo(target);
+      };
+      track.addEventListener("pointerup", endDrag);
+      track.addEventListener("pointercancel", endDrag);
+
+      // Poziomy gest na touchpadzie (pionowe kółko nadal przewija stronę)
+      let wheelTimer;
+      track.addEventListener("wheel", e => {
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+        e.preventDefault();
+        cancelAnimationFrame(anim); anim = null;
+        pos += e.deltaX / step;
+        render();
+        clearTimeout(wheelTimer);
+        wheelTimer = setTimeout(() => { target = Math.round(pos); animateTo(target); }, 120);
+      }, { passive: false });
+
+      window.addEventListener("resize", measure);
+      window.addEventListener("load", measure);
+      if (document.fonts) document.fonts.ready.then(measure);
+      measure();
+    })();
+
+
+
+    // Formularz kontaktowy — wysyła wiadomość e-mail przez usługę FormSubmit (bez własnego serwera).
+    // TODO (właściciel): wpisz swój prawdziwy adres. Przy pierwszej wysyłce FormSubmit poprosi o jego potwierdzenie.
+    (function () {
+      const FORM_TO = "kontakt@twojadomena.pl";
+      const PLACEHOLDER = "kontakt@twojadomena.pl";
+      const form = document.getElementById("contact-form");
+      if (!form) return;
+      const status = document.getElementById("cf-status"), btn = document.getElementById("cf-submit");
+      const say = (msg, cls) => { status.className = "form-status " + (cls || ""); status.innerHTML = msg; };
+      const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+      form.addEventListener("submit", async e => {
+        e.preventDefault();
+        const d = Object.fromEntries(new FormData(form));
+        const bad = [];
+        if (!d.name.trim()) bad.push("cf-name");
+        if (!emailOk(d.email.trim())) bad.push("cf-email");
+        if (d.message.trim().length < 5) bad.push("cf-msg");
+        form.querySelectorAll(".field").forEach(f => f.classList.remove("invalid"));
+        bad.forEach(id => document.getElementById(id).closest(".field").classList.add("invalid"));
+        if (bad.length) { document.getElementById(bad[0]).focus(); return say("Uzupełnij zaznaczone pola (poprawny e-mail i wiadomość).", "err"); }
+        if (!document.getElementById("cf-consent").checked) return say("Zaznacz zgodę na przetwarzanie danych.", "err");
+        if (d._honey) return; // pułapka na boty
+
+        const subject = "Wiadomość ze strony WojTECH: " + d.topic;
+        // Adres nie jest jeszcze ustawiony — nic nie wysyłamy do zewnętrznej usługi, tylko otwieramy program pocztowy
+        if (FORM_TO === PLACEHOLDER) {
+          location.href = "mailto:" + FORM_TO + "?subject=" + encodeURIComponent(subject) +
+            "&body=" + encodeURIComponent(d.message + "\n\n— " + d.name + " (" + d.email + ")");
+          return say("Formularz nie jest jeszcze podpięty pod Twój adres — otwieram program pocztowy.", "err");
+        }
+        btn.disabled = true; say("Wysyłam…");
+        try {
+          const r = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(FORM_TO), {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ name: d.name, email: d.email, temat: d.topic, message: d.message, _subject: subject, _replyto: d.email, _template: "table", _captcha: "false" })
+          });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok || j.success === "false") throw new Error();
+          form.reset();
+          say("Dziękuję! Wiadomość wysłana — odpowiem najszybciej, jak to możliwe.", "ok");
+        } catch (_) {
+          say('Nie udało się wysłać. Napisz bezpośrednio: <a href="mailto:' + FORM_TO + '">' + FORM_TO + '</a>', "err");
+        } finally { btn.disabled = false; }
+      });
+    })();
 
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
