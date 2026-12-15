@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.classList.add("js");</script>
+  <title>Wojtek — Strony, produkty cyfrowe i agenci AI</title>
+  <meta name="description" content="Tworzę strony internetowe, produkty cyfrowe, automatyzacje i agentów AI." />
+  <meta name="theme-color" content="#0b0d17" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="Wojtek — Strony, produkty cyfrowe i agenci AI" />
+  <meta property="og:description" content="Tworzę strony internetowe, produkty cyfrowe, automatyzacje i agentów AI." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pl_PL" />
+  <!-- TODO (właściciel): po publikacji dodaj og:url (adres strony) i og:image (obrazek 1200×630). -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230b0d17'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='800' text-anchor='middle' fill='url(%23g)'%3EW%3C/text%3E%3C/svg%3E" />
+  <!-- Fonty z Google Fonts (ładowane z zewnętrznego serwera). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0d17;
+      --card: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.08);
+      --text: #e8e9f1;
+      --muted: #aab0c6;
+      --a1: #7c5cff;
+      --a1-light: #9b85ff;
+      --a2: #22d3ee;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    .blob {
+      position: fixed; border-radius: 50%; filter: blur(120px); opacity: .35; z-index: -1;
+      animation: float 18s ease-in-out infinite alternate;
+    }
+    .blob.one { width: 480px; height: 480px; background: var(--a1); top: -120px; left: -120px; }
+    .blob.two { width: 420px; height: 420px; background: var(--a2); bottom: -140px; right: -100px; animation-delay: -6s; }
+    @keyframes float { to { transform: translate(80px, 60px) scale(1.1); } }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(12px);
+      background: rgba(11,13,23,.6);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .container { display: flex; justify-content: space-between; align-items: center; min-height: 64px; }
+    .logo { font-weight: 800; font-size: 1.2rem; color: var(--text); text-decoration: none; }
+    .logo span, .grad {
+      background: linear-gradient(90deg, var(--a1), var(--a2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    nav ul { display: flex; gap: 28px; list-style: none; }
+    nav a { color: var(--muted); text-decoration: none; font-size: .95rem; transition: color .2s; }
+    nav a:hover { color: var(--text); }
+
+    .menu-toggle {
+      display: none; background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      width: 44px; height: 44px; cursor: pointer; color: var(--text);
+      align-items: center; justify-content: center;
+    }
+    .menu-toggle .bars, .menu-toggle .bars::before, .menu-toggle .bars::after {
+      display: block; width: 20px; height: 2px; background: currentColor; border-radius: 2px;
+      position: relative; transition: transform .2s, background-color .2s;
+    }
+    .menu-toggle .bars::before, .menu-toggle .bars::after { content: ""; position: absolute; left: 0; }
+    .menu-toggle .bars::before { top: -6px; }
+    .menu-toggle .bars::after { top: 6px; }
+    .menu-toggle[aria-expanded="true"] .bars { background: transparent; }
+    .menu-toggle[aria-expanded="true"] .bars::before { transform: translateY(6px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] .bars::after { transform: translateY(-6px) rotate(-45deg); }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--a2); outline-offset: 3px; border-radius: 6px;
+    }
+    .btn:focus-visible { border-radius: 12px; }
+
+    header { padding: 120px 0 100px; text-align: center; }
+    .badge {
+      display: inline-block; padding: 6px 14px; border: 1px solid var(--border);
+      border-radius: 999px; font-size: .85rem; color: var(--muted); margin-bottom: 24px;
+      background: var(--card);
+    }
+    .badge::before { content: "●"; color: #4ade80; margin-right: 8px; }
+    h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
+    header p { max-width: 620px; margin: 24px auto 40px; color: var(--muted); font-size: 1.15rem; }
+    /* Kursor pisania tylko, gdy efekt faktycznie działa (klasa dodawana w JS) */
+    #typed.typing { border-right: 3px solid var(--a2); padding-right: 4px; }
+
+    .btn {
+      display: inline-block; padding: 14px 28px; border-radius: 12px; font-weight: 600;
+      text-decoration: none; transition: transform .2s, box-shadow .2s; margin: 6px;
+    }
+    /* Ciemny tekst na jaśniejszym gradiencie: kontrast >= 6.6:1 na całej szerokości */
+    .btn.primary { background: linear-gradient(90deg, var(--a1-light), var(--a2)); color: var(--bg); }
+    .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(124,92,255,.4); }
+    .btn.ghost { border: 1px solid var(--border); color: var(--text); background: var(--card); }
+    .btn.ghost:hover { transform: translateY(-2px); }
+
+    section { padding: 90px 0; }
+    h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.01em; }
+    .lead { color: var(--muted); margin-bottom: 48px; max-width: 600px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 28px;
+      transition: transform .3s, border-color .3s;
+    }
+    .card:hover { transform: translateY(-6px); border-color: rgba(124,92,255,.5); }
+    .icon { font-size: 2rem; margin-bottom: 16px; }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: .95rem; }
+
+    .about { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; align-items: center; }
+    .avatar {
+      aspect-ratio: 1; border-radius: 24px; display: grid; place-items: center; font-size: 6rem;
+      background: linear-gradient(135deg, rgba(124,92,255,.3), rgba(34,211,238,.3));
+      border: 1px solid var(--border);
+    }
+    .about p { color: var(--muted); margin-bottom: 16px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .tags span {
+      padding: 6px 14px; border-radius: 999px; font-size: .85rem;
+      background: var(--card); border: 1px solid var(--border);
+    }
+
+    .steps { counter-reset: s; }
+    .steps .card h3::before {
+      counter-increment: s; content: "0" counter(s);
+      display: block; font-size: 2rem; font-weight: 800; margin-bottom: 8px;
+      background: linear-gradient(90deg, var(--a1), var(--a2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    .contact {
+      text-align: center; padding: 64px 32px; border-radius: 28px;
+      background: linear-gradient(135deg, rgba(124,92,255,.15), rgba(34,211,238,.1));
+      border: 1px solid var(--border);
+    }
+    .contact .lead { margin: 0 auto 32px; }
+
+    footer { text-align: center; padding: 40px 0; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--border); }
+
+    /* Ukrywamy elementy do animacji tylko, gdy JS działa */
+    .js .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s, transform .8s; }
+    .js .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 720px) {
+      /* Bez JS: linki zostają widoczne, zawijane pod logo */
+      nav .container { flex-wrap: wrap; gap: 8px 20px; padding-top: 10px; padding-bottom: 10px; }
+      nav ul { flex-wrap: wrap; gap: 8px 20px; }
+      /* Z JS: menu typu hamburger */
+      .js nav .container { flex-wrap: nowrap; padding-top: 0; padding-bottom: 0; }
+      .js .menu-toggle { display: inline-flex; }
+      .js nav ul {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; gap: 0; padding: 8px 24px 16px;
+        background: rgba(11,13,23,.97); border-bottom: 1px solid var(--border);
+      }
+      .js nav.open ul { display: flex; }
+      .js nav ul a { display: block; padding: 12px 0; font-size: 1.05rem; }
+      .about { grid-template-columns: 1fr; }
+      .avatar { max-width: 220px; margin: 0 auto; }
+      header { padding: 80px 0 60px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .blob { animation: none; }
+      .js .reveal { opacity: 1; transform: none; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      .btn:hover, .card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="blob one" aria-hidden="true"></div>
+  <div class="blob two" aria-hidden="true"></div>
+
+  <nav aria-label="Główna nawigacja">
+    <div class="container">
+      <a href="#" class="logo" aria-label="Wojtek — początek strony">Woj<span>tek</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+        <span class="bars" aria-hidden="true"></span>
+      </button>
+      <ul id="menu">
+        <li><a href="#uslugi">Usługi</a></li>
+        <li><a href="#o-mnie">O mnie</a></li>
+        <li><a href="#proces">Jak pracuję</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+  <header class="container">
+    <div class="badge">Przyjmuję pierwsze projekty</div>
+    <h1>Buduję <span class="sr-only">strony internetowe, produkty cyfrowe, automatyzacje i agentów AI</span><span class="grad" id="typed" aria-hidden="true">strony internetowe</span><br />dla Twojego biznesu</h1>
+    <p>Pomagam małym firmom i twórcom zaistnieć w sieci i oszczędzać czas — dzięki nowoczesnym stronom, produktom cyfrowym oraz automatyzacjom wspieranym przez AI.</p>
+    <a href="#kontakt" class="btn primary">Porozmawiajmy</a>
+    <a href="#uslugi" class="btn ghost">Zobacz, co robię</a>
+  </header>
+
+  <section id="uslugi">
+    <div class="container">
+      <h2 class="reveal">Co mogę dla Ciebie zrobić</h2>
+      <p class="lead reveal">Łączę design, kod i sztuczną inteligencję, żeby tworzyć rozwiązania, które naprawdę działają.</p>
+      <div class="grid">
+        <div class="card reveal"><div class="icon" aria-hidden="true">🌐</div><h3>Strony internetowe</h3><p>Szybkie, responsywne wizytówki i landing page'e, które dobrze wyglądają na każdym urządzeniu.</p></div>
+        <div class="card reveal"><div class="icon" aria-hidden="true">📦</div><h3>Produkty cyfrowe</h3><p>Proste aplikacje webowe, narzędzia i MVP — od pomysłu do działającej wersji.</p></div>
+        <div class="card reveal"><div class="icon" aria-hidden="true">⚙️</div><h3>Automatyzacje</h3><p>Łączę Twoje narzędzia (maile, arkusze, CRM), żeby powtarzalne zadania robiły się same.</p></div>
+        <div class="card reveal"><div class="icon" aria-hidden="true">🤖</div><h3>Agenci AI</h3><p>Asystenci i chatboty AI, które odpowiadają klientom, analizują dane i wspierają Twój zespół.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="o-mnie">
+    <div class="container about">
+      <!-- TODO (właściciel): zamień emoji na swoje zdjęcie, np. <img src="wojtek.jpg" alt="Wojtek" />. -->
+      <div class="avatar reveal" aria-hidden="true">👋</div>
+      <div class="reveal">
+        <h2>Cześć, jestem <span class="grad">Wojtek</span></h2>
+        <p>Dopiero zaczynam swoją drogę jako twórca stron i rozwiązań cyfrowych — ale z ogromną ciekawością i zaangażowaniem. Fascynuje mnie to, jak AI zmienia sposób, w jaki pracujemy.</p>
+        <p>Stawiam na prostotę, szczerą komunikację i rozwiązania dopasowane do realnych potrzeb — bez zbędnego żargonu.</p>
+        <div class="tags">
+          <span>HTML & CSS</span><span>JavaScript</span><span>No-code</span><span>n8n / Make</span><span>Claude & LLM</span><span>Agenci AI</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proces">
+    <div class="container">
+      <h2 class="reveal">Jak pracuję</h2>
+      <p class="lead reveal">Prosty proces, w którym zawsze wiesz, na jakim etapie jesteśmy.</p>
+      <div class="grid steps">
+        <div class="card reveal"><h3>Rozmowa</h3><p>Poznaję Twój cel, problem i oczekiwania.</p></div>
+        <div class="card reveal"><h3>Plan</h3><p>Proponuję rozwiązanie, zakres i termin.</p></div>
+        <div class="card reveal"><h3>Realizacja</h3><p>Buduję i pokazuję postępy na bieżąco.</p></div>
+        <div class="card reveal"><h3>Wsparcie</h3><p>Wdrażam, tłumaczę i pomagam po starcie.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TODO (właściciel): sekcja Portfolio — dodaj, gdy będą gotowe realne projekty. -->
+
+  <section id="kontakt">
+    <div class="container">
+      <div class="contact reveal">
+        <h2>Masz pomysł? <span class="grad">Zrealizujmy go razem.</span></h2>
+        <p class="lead">Napisz do mnie — chętnie porozmawiam o Twoim pomyśle.</p>
+        <!-- TODO (właściciel): wpisz prawdziwy adres e-mail (w href i w treści przycisku). -->
+        <a href="mailto:kontakt@twojadomena.pl" class="btn primary"><span aria-hidden="true">✉️ </span>kontakt@twojadomena.pl</a>
+        <!-- TODO (właściciel): podmień na adresy swoich profili LinkedIn i GitHub. -->
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="btn ghost">LinkedIn</a>
+        <a href="https://github.com/" target="_blank" rel="noopener" class="btn ghost">GitHub</a>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    © <span id="year">2026</span> Wojtek · Zbudowane z pasją (i odrobiną AI)
+  </footer>
+
+  <script>
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Efekt pisania w nagłówku: start od pełnego słowa (z HTML), bez migotania;
+    // wyłączony przy prefers-reduced-motion.
+    const words = ["strony internetowe", "produkty cyfrowe", "automatyzacje", "agentów AI"];
+    const el = document.getElementById("typed");
+    if (el && !reduceMotion) {
+      let w = 0, c = words[0].length, deleting = true;
+      function tick() {
+        const word = words[w];
+        c += deleting ? -1 : 1;
+        el.textContent = word.slice(0, c);
+        let delay = deleting ? 45 : 90;
+        if (!deleting && c === word.length) { deleting = true; delay = 2200; }
+        else if (deleting && c === 0) { deleting = false; w = (w + 1) % words.length; delay = 300; }
+        setTimeout(tick, delay);
+      }
+      el.classList.add("typing");
+      setTimeout(tick, 3500); // najpierw pokazujemy stabilne pierwsze słowo
+    }
+
+    // Animacja pojawiania się sekcji
+    const reveals = document.querySelectorAll(".reveal");
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      reveals.forEach(r => r.classList.add("visible"));
+    } else {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } });
+      }, { threshold: 0.15 });
+      reveals.forEach(r => io.observe(r));
+    }
+
+    // Menu mobilne
+    const nav = document.querySelector("nav");
+    const toggle = document.querySelector(".menu-toggle");
+    function setMenu(open) {
+      nav.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+    }
+    toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+    nav.querySelectorAll("#menu a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); toggle.focus(); }
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
